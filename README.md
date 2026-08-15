@@ -3,6 +3,58 @@
 本目录是一个 **DSH agent preset**（`minimal-win`），让「极简模式」
 （持久 bash + str_replace_editor）在 Windows 上真正可用。
 
+## 安装与使用
+
+### 环境要求
+
+- Windows 10/11
+- 已安装 [Git for Windows](https://git-scm.com/download/win)（Git Bash）
+- 已安装 DSH（Agent 客户端）
+
+### 安装
+
+把本仓库克隆到 DSH 的 agent presets 目录，目录名必须是预设 id
+`minimal-win`：
+
+```bash
+mkdir -p ~/.dsh/.agent-presets
+cd ~/.dsh/.agent-presets
+git clone https://github.com/judgeou/dsh-minimal-win.git minimal-win
+```
+
+> 已经装过旧版本时，直接 `cd ~/.dsh/.agent-presets/minimal-win && git pull` 更新即可。
+> 也可以下载 ZIP 解压，但请把解压出来的文件夹改名为 `minimal-win`。
+
+纯 JS 插件，**无需 `npm install`**。
+
+### 启用
+
+在 DSH 中选择预设 **`minimal-win`** 即可。预设会提供两个工具：
+
+- `bash`：Windows 持久 Git Bash（状态跨命令保持）
+- `str_replace_editor`：文件编辑
+
+### 日常使用
+
+- 和普通 bash 一样使用即可；`cd` / `export` / 环境变量会跨命令保持。
+- 编辑文件请用 `str_replace_editor`，不要用 bash 写文件。
+- 需要编译 Windows C/C++ 或 D3D12 时，在 `bash` 里执行：
+
+```bash
+source <本预设目录>/msvc-env.sh
+```
+
+`bash` 工具描述里已经自动填好当前安装目录的绝对路径，模型会直接执行；
+手动执行时请把 `<本预设目录>` 换成实际路径。
+
+### 环境变量
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `BASH_PATH` | `C:\Program Files\Git\bin\bash.exe` | Git Bash 路径（装在非默认位置时设置） |
+| `MSVC_ENV_SH` | 插件同目录下的 `msvc-env.sh` | 手动指定 msvc-env.sh 位置 |
+| `MSVC_VSVARS` | 自动查找 | 手动指定 `vcvars64.bat` 完整 Windows 路径 |
+
 ## 为什么需要这一套
 
 DSH 自带的持久 shell（`dsh-terminal-bash`）在 Windows 上不可用：
