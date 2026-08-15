@@ -1,0 +1,43 @@
+# The `minimal-win` agent preset: a fixed-prompt, two-tool coding-agent
+# composition for Windows.
+#
+# The persona is the complete system prompt, so global identity, Web orientation,
+# tool guidance, and later assembly listeners cannot add prompt text. Runtime
+# context snapshots are suppressed for this preset, and the model composes only
+# persistent `bash` (Git Bash on Windows) and `str_replace_editor`. Context
+# compaction is absent. Tool-usage guidance (prefer `str_replace_editor` for file
+# edits, never write files via shell/python) lives in the `bash` tool description
+# in bash-persistent-win.mjs, not in the persona.
+
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    text: You are a helpful software engineer assistant.
+    complete: true
+    includeRuntimeContext: false
+
+# The persistent `bash` tool is a local plugin (`bash-persistent-win.mjs`) that
+# spawns Git Bash directly over plain pipes and frames command boundaries with
+# self-inserted markers. This sidesteps DSH's PTY persistent-shell gap on
+# Windows (subprocess-local has no ProcessInspector for win32). The plugin
+# consumes host `tools`/`subprocess` and publishes no service, so it sits loose.
+- id: bash-persistent-win
+  name: './bash-persistent-win.mjs'
+
+# The bare local filesystem shadows the host's sandboxed provider only for this
+# preset. The editor shares that realm and requires absolute paths.
+- id: filesystem
+  name: cordis:group
+  group: true
+  isolate:
+    fs: true
+  config:
+    - id: fs-local
+      name: '@deepseek-ai/dsh-fs-local'
+      config:
+        cwd: !!js process.env.DSH_CWD ?? process.cwd()
+
+    - id: str-replace-editor
+      name: '@deepseek-ai/dsh-tool-str-replace-editor'
+      config:
+        maxOutputChars: 16000

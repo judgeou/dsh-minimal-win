@@ -1,0 +1,14 @@
+node_modules/
+
+# Windows 系统文件
+Thumbs.db
+Desktop.ini
+
+# MSVC 构建产物
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.dll
+*.lib
+*.exp
