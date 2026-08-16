@@ -5,9 +5,7 @@
 # tool guidance, and later assembly listeners cannot add prompt text. Runtime
 # context snapshots are suppressed for this preset, and the model composes only
 # persistent `bash` (Git Bash on Windows) and `str_replace_editor`. Context
-# compaction is absent. Tool-usage guidance (prefer `str_replace_editor` for file
-# edits, never write files via shell/python) lives in the `bash` tool description
-# in bash-persistent-win.mjs, not in the persona.
+# compaction is absent.
 
 - id: persona
   name: '@deepseek-ai/dsh-persona'

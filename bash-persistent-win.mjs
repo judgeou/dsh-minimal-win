@@ -289,10 +289,6 @@ export default {
         'Run commands in a persistent bash shell (Git Bash on Windows). ' +
         'The shell starts in the session working directory; state, including the current ' +
         'directory and exported environment variables, persists across calls. ' +
-        'Use this tool ONLY to run commands (inspect, build, test, git, and other shell work). ' +
-        'Do NOT use it to create, modify, or write file contents — no `python`, heredocs ' +
-        '(`cat > file <<\'EOF\' ... EOF`), `printf`, or `echo` to write files. For any file ' +
-        'editing (create/overwrite/edit), use the str_replace_editor tool instead. ' +
         'Standard GNU tools (sed, grep, awk, find) are available; apt/pip are not. ' +
         'Paths may be written in Git Bash form (/c/Users/...) or Windows form. ' +
         'To compile native Windows C/C++ or D3D12 code, first run: ' +
